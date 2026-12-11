@@ -318,7 +318,7 @@ export default function RecipeSpotlight() {
                     <span>•</span>
                     <span className="inline-flex items-center gap-1 font-bold text-maroon">
                       <Users className="h-4 w-4" />
-                      {selectedRecipe.servings * multiplier} Servings
+                      {selectedRecipe.servings * multiplier} {isHi ? 'सर्विंग्स' : 'Servings'}
                     </span>
                     <span>•</span>
                     <span>{selectedRecipe.difficulty}</span>
@@ -327,7 +327,7 @@ export default function RecipeSpotlight() {
                   {/* Serving Multiplier 1x / 2x / 4x */}
                   <div className="flex items-center gap-1.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-charcoal/65 mr-1">
-                      Scale:
+                      {isHi ? 'मात्रा:' : 'Scale:'}
                     </span>
                     {MULTIPLIERS.map((m) => (
                       <button
@@ -350,7 +350,11 @@ export default function RecipeSpotlight() {
                 <div className="space-y-3">
                   <h4 className="flex items-center gap-2 text-base font-extrabold text-maroon">
                     <UtensilsCrossed className="h-4 w-4 text-saffron" />
-                    <span>Ingredients ({selectedRecipe.servings * multiplier} Servings)</span>
+                    <span>
+                      {isHi
+                        ? `सामग्री (${selectedRecipe.servings * multiplier} सर्विंग्स)`
+                        : `Ingredients (${selectedRecipe.servings * multiplier} Servings)`}
+                    </span>
                   </h4>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {selectedRecipe.ingredients.map((ing) => (
@@ -370,7 +374,7 @@ export default function RecipeSpotlight() {
                 {/* Step-by-Step Instructions */}
                 <div className="space-y-3">
                   <h4 className="text-base font-extrabold text-maroon">
-                    Step-by-Step Method
+                    {isHi ? 'बनाने की विधि' : 'Step-by-Step Method'}
                   </h4>
                   <ol className="space-y-3">
                     {selectedRecipe.steps.map((step, i) => (

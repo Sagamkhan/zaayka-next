@@ -210,10 +210,12 @@ export default function TableBooking() {
                         {confirmation.bookingId}
                       </span>
                       <h3 className="mt-3 text-2xl font-extrabold text-maroon">
-                        Table Reserved Successfully!
+                        {isHi ? 'टेबल सफलतापूर्वक बुक हो गई!' : 'Table Reserved Successfully!'}
                       </h3>
                       <p className="mt-1 text-xs sm:text-sm text-charcoal/75">
-                        We look forward to hosting you, {confirmation.fullName}.
+                        {isHi
+                          ? `हम आपके स्वागत के लिए उत्सुक हैं, ${confirmation.fullName}।`
+                          : `We look forward to hosting you, ${confirmation.fullName}.`}
                       </p>
                     </div>
                   </div>
@@ -221,27 +223,27 @@ export default function TableBooking() {
                   <div className="grid grid-cols-2 gap-3 rounded-2xl border border-maroon/10 bg-white p-4 text-xs sm:text-sm">
                     <div>
                       <span className="block text-[11px] font-semibold uppercase text-charcoal/55">
-                        Date
+                        {isHi ? 'दिनांक' : 'Date'}
                       </span>
                       <span className="font-bold text-charcoal">{confirmation.date}</span>
                     </div>
                     <div>
                       <span className="block text-[11px] font-semibold uppercase text-charcoal/55">
-                        Time Slot
+                        {isHi ? 'समय' : 'Time Slot'}
                       </span>
                       <span className="font-bold text-maroon">{confirmation.timeSlot}</span>
                     </div>
                     <div>
                       <span className="block text-[11px] font-semibold uppercase text-charcoal/55">
-                        Party Size
+                        {isHi ? 'मेहमान' : 'Party Size'}
                       </span>
                       <span className="font-bold text-charcoal">
-                        {confirmation.guests} Guests
+                        {confirmation.guests} {isHi ? 'मेहमान' : 'Guests'}
                       </span>
                     </div>
                     <div>
                       <span className="block text-[11px] font-semibold uppercase text-charcoal/55">
-                        Special Request
+                        {isHi ? 'विशेष अनुरोध' : 'Special Request'}
                       </span>
                       <span className="font-bold text-charcoal">
                         {confirmation.specialRequest}
@@ -257,7 +259,9 @@ export default function TableBooking() {
                       className="flex w-full min-h-[48px] items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Send Confirmation to WhatsApp</span>
+                      <span>
+                        {isHi ? 'व्हाट्सएप पर पुष्टि भेजें' : 'Send Confirmation to WhatsApp'}
+                      </span>
                     </a>
 
                     <button
@@ -265,7 +269,7 @@ export default function TableBooking() {
                       onClick={() => setConfirmation(null)}
                       className="flex w-full min-h-[42px] items-center justify-center rounded-full border border-maroon/20 bg-white px-5 py-2 text-xs font-bold text-maroon hover:bg-cream cursor-pointer"
                     >
-                      Modify / Book Another Table
+                      {isHi ? 'बदलें या नई टेबल बुक करें' : 'Modify / Book Another Table'}
                     </button>
                   </div>
                 </motion.div>
@@ -285,7 +289,7 @@ export default function TableBooking() {
                         htmlFor="booking-name"
                         className="block text-xs font-bold text-charcoal"
                       >
-                        Full Name *
+                        {isHi ? 'पूरा नाम *' : 'Full Name *'}
                       </label>
                       <input
                         id="booking-name"
@@ -293,7 +297,7 @@ export default function TableBooking() {
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="e.g., Aarav Sharma"
+                        placeholder={isHi ? 'जैसे: आरव शर्मा' : 'e.g., Aarav Sharma'}
                         className="w-full rounded-xl border border-maroon/20 bg-cream/40 px-3.5 py-2.5 text-sm text-charcoal outline-none transition-colors focus:border-saffron focus:bg-white"
                       />
                     </div>
@@ -303,7 +307,7 @@ export default function TableBooking() {
                         htmlFor="booking-phone"
                         className="block text-xs font-bold text-charcoal"
                       >
-                        Mobile / WhatsApp Number *
+                        {isHi ? 'मोबाइल / व्हाट्सएप नंबर *' : 'Mobile / WhatsApp Number *'}
                       </label>
                       <input
                         id="booking-phone"
@@ -324,7 +328,7 @@ export default function TableBooking() {
                         className="flex items-center gap-1.5 text-xs font-bold text-charcoal"
                       >
                         <Calendar className="h-3.5 w-3.5 text-saffron" />
-                        <span>Reservation Date *</span>
+                        <span>{isHi ? 'बुकिंग की तारीख *' : 'Reservation Date *'}</span>
                       </label>
                       <input
                         id="booking-date"
@@ -339,7 +343,7 @@ export default function TableBooking() {
                     <div className="space-y-1.5">
                       <span className="flex items-center gap-1.5 text-xs font-bold text-charcoal">
                         <Users className="h-3.5 w-3.5 text-saffron" />
-                        <span>Number of Guests</span>
+                        <span>{isHi ? 'मेहमानों की संख्या' : 'Number of Guests'}</span>
                       </span>
                       <div className="grid grid-cols-4 gap-2">
                         {GUEST_OPTIONS.map((g) => (
@@ -363,7 +367,7 @@ export default function TableBooking() {
                   {/* Time Slot Pills */}
                   <div className="space-y-1.5">
                     <span className="block text-xs font-bold text-charcoal">
-                      Preferred Time Slot
+                      {isHi ? 'पसंदीदा समय चुनें' : 'Preferred Time Slot'}
                     </span>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {TIME_SLOTS.map((slot) => (
@@ -389,14 +393,18 @@ export default function TableBooking() {
                       htmlFor="booking-request"
                       className="block text-xs font-bold text-charcoal"
                     >
-                      Special Request (Optional)
+                      {isHi ? 'विशेष अनुरोध (वैकल्पिक)' : 'Special Request (Optional)'}
                     </label>
                     <input
                       id="booking-request"
                       type="text"
                       value={specialRequest}
                       onChange={(e) => setSpecialRequest(e.target.value)}
-                      placeholder="e.g., Birthday celebration, Window seat, Jain meal preference"
+                      placeholder={
+                        isHi
+                          ? 'जैसे: जन्मदिन, विंडो सीट, जैन भोजन'
+                          : 'e.g., Birthday celebration, Window seat, Jain meal preference'
+                      }
                       className="w-full rounded-xl border border-maroon/20 bg-cream/40 px-3.5 py-2.5 text-sm text-charcoal outline-none transition-colors focus:border-saffron focus:bg-white"
                     />
                   </div>

@@ -379,7 +379,7 @@ export default function MenuBook() {
 
           <div className="relative z-10 mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-saffron-light">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Est. Royal Heritage</span>
+            <span>{isHi ? 'शाही विरासत • ज़ायका' : 'Est. Royal Heritage'}</span>
             <Sparkles className="h-3.5 w-3.5" />
           </div>
 
@@ -391,13 +391,15 @@ export default function MenuBook() {
               {page.title}
             </h3>
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-cream/90">
-              {page.subtitle}
+              {isHi ? 'द रॉयल इंडियन किचन' : page.subtitle}
             </p>
           </div>
 
           <div className="relative z-10 mb-4 inline-flex items-center gap-2 rounded-full border border-saffron/50 bg-black/20 px-4 py-2 text-xs font-semibold text-saffron-soft transition-transform duration-200 group-hover:scale-105">
             <BookOpen className="h-3.5 w-3.5" />
-            <span>Click or Drag Corner to Open →</span>
+            <span>
+              {isHi ? 'खोलने के लिए क्लिक या स्वाइप करें →' : 'Click or Drag Corner to Open →'}
+            </span>
           </div>
 
           {/* Curled Corner Hint */}
@@ -424,24 +426,27 @@ export default function MenuBook() {
 
           <div className="relative z-10 mt-6 space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-saffron-light">
-              Zaayka Hospitality
+              {isHi ? 'ज़ायका आतिथ्य' : 'Zaayka Hospitality'}
             </span>
             <h3 className="text-3xl font-extrabold tracking-widest text-saffron-light">
               {page.title}
             </h3>
-            <p className="text-xs text-cream/80">{page.subtitle}</p>
+            <p className="text-xs text-cream/80">
+              {isHi ? 'हमारे साथ भोजन करने के लिए धन्यवाद' : page.subtitle}
+            </p>
           </div>
 
           <div className="relative z-10 max-w-xs space-y-5">
             <p className="text-xs sm:text-sm leading-relaxed text-cream/90">
-              Every spice is slow-roasted in-house, every dum pot sealed fresh to
-              preserve timeless North Indian &amp; Hyderabadi flavors.
+              {isHi
+                ? 'हर मसाला रसोई में धीमी आंच पर भुना जाता है और हर दम हांडी ताज़ा तैयार होती है।'
+                : 'Every spice is slow-roasted in-house, every dum pot sealed fresh to preserve timeless North Indian & Hyderabadi flavors.'}
             </p>
 
             <div className="rounded-2xl border border-saffron/35 bg-black/20 p-4 text-xs space-y-1.5">
               <div className="flex items-center justify-center gap-1.5 font-bold text-saffron-light">
                 <Clock className="h-3.5 w-3.5" />
-                <span>Dining Hours</span>
+                <span>{isHi ? 'खुलने का समय' : 'Dining Hours'}</span>
               </div>
               <p className="text-cream/90">Mon – Sun • 12:00 PM – 11:30 PM</p>
               <p className="text-cream/70">zaayka.in • Private Family Tables</p>
@@ -453,7 +458,7 @@ export default function MenuBook() {
             className="relative z-10 mb-4 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-saffron px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 hover:bg-saffron-light"
           >
             <CalendarCheck className="h-4 w-4" />
-            <span>Book a Table</span>
+            <span>{isHi ? 'टेबल बुक करें' : 'Book a Table'}</span>
           </a>
         </div>
       );
